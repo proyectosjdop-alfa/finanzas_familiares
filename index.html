@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Financiero Familiar - Ortiz Cárdenas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-principal: #121214;
+            --bg-tarjeta: #1a1a1e;
+            --dorado: #d4af37;
+            --dorado-hover: #f3cf65;
+            --verde-ingreso: #2e7d32;
+            --rojo-egreso: #c62828;
+            --texto: #ffffff;
+            --texto-secundario: #a0a0a5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .contenedor-app {
+            background-color: var(--bg-tarjeta);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        /* Encabezado Familiar */
+        .encabezado-familia {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .encabezado-familia h1 {
+            font-size: 1.6rem;
+            color: var(--dorado);
+            letter-spacing: 1px;
+        }
+
+        .encabezado-familia p {
+            font-size: 0.85rem;
+            color: var(--texto-secundario);
+        }
+
+        /* Pantalla de Selección de Usuario */
+        .seccion-usuario {
+            text-align: center;
+        }
+
+        .titulo-seccion {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--texto-secundario);
+        }
+
+        .btn-usuario {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #2a2a30, #222226);
+            color: var(--texto);
+            border: 1px solid rgba(215, 175, 55, 0.3);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-usuario:hover {
+            border-color: var(--dorado);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Panel Principal Oculto al inicio */
+        .oculto {
+            display: none !important;
+        }
+
+        /* Tarjeta de Saldo Actual */
+        .tarjeta-saldo {
+            background: linear-gradient(135deg, #1e1e24, #151519);
+            border-left: 5px solid var(--dorado);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .tarjeta-saldo h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--texto-secundario);
+            letter-spacing: 1px;
+        }
+
+        .monto-saldo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--texto);
+            margin-top: 5px;
+        }
+
+        /* Formularios y elementos */
+        .grupo-formulario {
+            margin-bottom: 18px;
+        }
+
+        .grupo-formulario label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--texto-secundario);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background-color: #222226;
+            border: 1px solid #333339;
+            border-radius: 8px;
+            color: var(--texto);
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--dorado);
+        }
+
+        .btn-accion {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .btn-ingreso { background-color: var(--verde-ingreso); margin-bottom: 10px; }
+        .btn-ingreso:hover { background-color: #246328; }
+        .btn-egreso { background-color: var(--rojo-egreso); }
+        .btn-egreso:hover { background-color: #a02020; }
+
+        .btn-regresar {
+            background: none;
+            border: none;
+            color: var(--texto-secundario);
+            cursor: pointer;
+            margin-top: 15px;
+            text-decoration: underline;
+            font-size: 0.85rem;
+        }
+        
+        .usuario-activo-tag {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--dorado);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-app">
+        <div class="encabezado-familia">
+            <h1>Finanzas Ortiz Cárdenas</h1>
+            <p>Gestión Patrimonial y Control del Hogar</p>
+        </div>
+
+        <div id="seccion-login" class="seccion-usuario">
+            <p class="titulo-seccion">Por favor, seleccione su usuario:</p>
+            <button class="btn-usuario" onclick="seleccionarUsuario('Josué Ortiz')">🧔 Josué Ortiz</button>
+            <button class="btn-usuario" onclick="seleccionarUsuario('Seylin Cárdenas')">👩 Seylin Cárdenas</button>
+        </div>
+
+        <div id="seccion-panel" class="oculto">
+            <div id="tag-usuario" class="usuario-activa-tag"></div>
+            
+            <div class="tarjeta-saldo">
+                <h2>Capital / Saldo Actual</h2>
+                <div class="monto-saldo" id="pantalla-saldo">L. 0.00</div>
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="monto">Cantidad (Lempiras):</label>
+                <input type="number" id="monto" placeholder="Ej. 30000" min="0" step="any">
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="fecha">Fecha:</label>
+                <input type="date" id="fecha">
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="categoria">Categoría (Solo para Egresos):</label>
+                <select id="categoria">
+                    <option value="N/A">-- Seleccione una categoría --</option>
+                    <option value="Ropa">Ropa</option>
+                    <option value="Comida">Comida</option>
+                    <option value="Snack">Snack</option>
+                    <option value="Viajes">Viajes</option>
+                    <option value="Cuidado Personal">Cuidado Personal</option>
+                    <option value="Vitaminas">Vitaminas</option>
+                    <option value="Citas Médicas">Citas Médicas</option>
+                    <option value="Recreación">Recreación</option>
+                </select>
+            </div>
+
+            <button class="btn-accion btn-ingreso" onclick="registrarMovimiento('Ingreso')">＋ Registrar Ingreso</button>
+            <button class="btn-accion btn-egreso" onclick="registrarMovimiento('Egreso')">－ Registrar Egreso</button>
+
+            <center><button class="btn-regresar" onclick="cerrarSesion()">Cambiar de Usuario</button></center>
+        </div>
+    </div>
+
+    <script>
+        // Variables de estado de la aplicación
+        let usuarioActivo = "";
+        let capital = 0;
+
+        // Al cargar la página, colocamos la fecha de hoy por defecto
+        document.getElementById('fecha').valueAsDate = new Date();
+
+        function seleccionarUsuario(nombre) {
+            usuarioActivo = nombre;
+            document.getElementById('seccion-login').classList.add('oculto');
+            document.getElementById('seccion-panel').classList.remove('oculto');
+            document.getElementById('tag-usuario').innerText = `Usuario: ${usuarioActivo}`;
+            actualizarPantalla();
+        }
+
+        function cerrarSesion() {
+            usuarioActivo = "";
+            document.getElementById('seccion-panel').classList.add('oculto');
+            document.getElementById('seccion-login').classList.remove('oculto');
+        }
+
+        function registrarMovimiento(tipo) {
+            const montoInput = document.getElementById('monto');
+            const fechaInput = document.getElementById('fecha');
+            const categoriaInput = document.getElementById('categoria');
+
+            const monto = parseFloat(montoInput.value);
+            const fecha = fechaInput.value;
+            let categoria = categoriaInput.value;
+
+            if (isNaN(monto) || monto <= 0) {
+                alert("Por favor, ingrese un monto válido.");
+                return;
+            }
+
+            if (!fecha) {
+                alert("Por favor, seleccione una fecha.");
+                return;
+            }
+
+            // Lógica matemática del capital
+            if (tipo === 'Ingreso') {
+                capital += monto;
+                categoria = "Ingreso de Capital"; // Sobrescribir categoría para ingresos
+            } else if (tipo === 'Egreso') {
+                if (categoria === "N/A") {
+                    alert("Por favor, seleccione una categoría para el egreso.");
+                    return;
+                }
+                capital -= monto;
+            }
+
+            actualizarPantalla();
+
+            // Guardar datos temporalmente y enviar a Google Sheets
+            enviarAGoogleSheets(usuarioActivo, tipo, fecha, categoria, monto, capital);
+
+            // Limpiar campos del formulario para el siguiente registro
+            montoInput.value = "";
+            categoriaInput.value = "N/A";
+            alert(`${tipo} registrado con éxito y respaldado.`);
+        }
+
+        function actualizarPantalla() {
+            // Formatear el saldo actual con moneda Lempiras
+            document.getElementById('pantalla-saldo').innerText = `L. ${capital.toFixed(2)}`;
+        }
+
+        // ==========================================
+        // CONEXIÓN CON GOOGLE SHEETS
+        // ==========================================
+        function enviarAGoogleSheets(usuario, tipo, fecha, categoria, monto, saldoResultante) {
+            // NOTA: Aquí colocarás la URL de tu Web App de Google Apps Script más adelante.
+            const urlGoogleScript = "AQUÍ_VA_TU_URL_DE_GOOGLE_SCRIPT"; 
+
+            if(urlGoogleScript === "AQUÍ_VA_TU_URL_DE_GOOGLE_SCRIPT") {
+                console.log("Simulación de guardado (Falta configurar el enlace de Google Sheets):", {usuario, tipo, fecha, categoria, monto, saldoResultante});
+                return;
+            }
+
+            // Formateamos los datos para enviarlos por el método POST
+            const datos = new FormData();
+            datos.append("usuario", usuario);
+            datos.append("tipo", tipo);
+            datos.append("fecha", fecha);
+            datos.append("categoria", categoria);
+            datos.append("monto", monto);
+            datos.append("saldoResultante", saldoResultante);
+
+            fetch(urlGoogleScript, {
+                method: "POST",
+                mode: "no-cors", // Evita problemas de CORS comunes
+                body: datos
+            })
+            .then(res => console.log("Datos enviados a la nube exitosamente"))
+            .catch(err => console.error("Error al respaldar en Google Sheets:", err));
+        }
+    </script>
+</body>
+</html>
